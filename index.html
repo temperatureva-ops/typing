@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><!--gh-v:mx5wgwti--><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="en"><head><!--gh-v:mx6lahrz--><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml"
@@ -1385,6 +1385,56 @@ body{background-attachment:scroll}
 body.writing-focus > :not(#writingField):not(script):not(style) *,body.writing-focus > :not(#writingField):not(script):not(style) *::before,body.writing-focus > :not(#writingField):not(script):not(style) *::after{animation-play-state:paused!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#prismLibrary .prism-tile,#prismLibrary .prism-tile::after{animation:none!important;transition:none!important}}
 
+
+/* ===== Compact toolbar + pill passage library ===== */
+#prismLibrary{padding:6px 8px;gap:5px;border-radius:12px;--pill-h:22px;--pill-fs:11px}
+#prismDialog #prismLibrary{padding:8px 10px;--pill-h:32px;--pill-fs:15px}
+#prismLegacy{display:none!important}
+#prismLibrary .pl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+#prismLibrary .pl-fill{flex:1 1 4px}
+#prismLibrary .pl-sep{width:1px;height:16px;background:#ffffff26;margin:0 2px;flex:none}
+#prismLibrary .pl-search{position:relative;width:138px;flex:none}
+#prismLibrary .pl-search svg{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:#8fb3da;pointer-events:none}
+#prismLibrary #prismQ{width:100%;height:26px;min-height:26px;box-sizing:border-box;margin:0;padding:0 6px 0 24px;font:600 12px system-ui;color:#e7f4ff;background:#172943;border:1px solid #415b82;border-radius:8px}
+#prismLibrary #prismQ::placeholder{color:#7f9bc2;font-weight:500}
+#prismLibrary #prismQ:focus{outline:none;border-color:#76dfff;box-shadow:0 0 0 2px #61baff33}
+#prismLibrary .pl-bar select{min-height:26px;height:26px;padding:0 4px;font:600 11px system-ui;margin:0;width:auto;max-width:130px}
+#prismLibrary .pl-bar button.prism-control{min-height:26px;height:26px;padding:0 9px;font-size:12px;border-radius:7px;margin:0}
+#prismLibrary #savedCount{font-size:11px;white-space:nowrap;color:#a8bedb}
+#prismLibrary #prismSpectrum{display:flex;flex-wrap:nowrap;gap:3px;align-items:center}
+#prismLibrary #prismSpectrum button{display:inline-flex;align-items:center;gap:4px;height:24px;min-height:24px;padding:0 7px;margin:0;border-radius:999px;border:1px solid hsl(var(--hue) 70% 58% / .75);background:transparent;color:#e7f4ff;font:700 11px system-ui;box-shadow:none;cursor:pointer;animation:none}
+#prismLibrary #prismSpectrum button .spectrum-dot{width:7px;height:7px;border-radius:50%;background:hsl(var(--hue) 100% 62%);animation:none;box-shadow:none;flex:none}
+#prismLibrary #prismSpectrum button[aria-pressed=true]{background:hsl(var(--hue) 70% 45% / .38);border-color:hsl(var(--hue) 100% 78%)}
+#prismLibrary #prismSpectrum button[data-zero=true]{opacity:.35}
+#prismLibrary #prismSpectrum button:hover{border-color:hsl(var(--hue) 100% 80%)}
+#prismLibrary .pl-recent{display:flex;gap:3px;align-items:center;min-width:0}
+#prismLibrary .pl-pill{height:22px;min-height:0;padding:0 8px;margin:0;border-radius:999px;border:1.5px solid hsl(var(--hue) 85% 58%);background:transparent!important;color:#eaf4ff;font:600 11px/1 system-ui;cursor:pointer;box-shadow:none!important;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis;transform:none!important}
+#prismLibrary .pl-pill:hover{background:hsl(var(--hue) 70% 40% / .35)!important}
+#prismLibrary .pl-pill[aria-current=true]{background:#eaf4ff!important;color:#0b1530;border-color:#fff}
+#prismLibrary #savedList{display:flex!important;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:3px;grid-template-columns:none;height:auto!important;min-height:0;max-height:none;overflow:visible;padding:5px 0 0;border-top:1px solid #ffffff1c}
+#prismDialog #prismLibrary #savedList{flex:1 1 auto;overflow:auto;gap:6px;padding-top:10px}
+#prismLibrary.pl-collapsed #savedList{display:none!important}
+#prismDialog #prismLibrary.pl-collapsed #savedList{display:flex!important}
+#prismDialog #prismToggle{display:none!important}
+#prismLibrary .saved-item{width:auto!important;height:var(--pill-h)!important;min-width:0;display:inline-flex;align-items:center;gap:2px;border-radius:999px;overflow:visible;position:relative;background:none;box-shadow:none}
+#prismLibrary .prism-tile{width:auto!important;height:100%!important;min-width:34px;padding:0 8px!important;margin:0;border-radius:999px!important;border:1.5px solid hsl(var(--hue) 85% 58%)!important;background:transparent!important;box-shadow:none!important;animation:none!important;flex-direction:row;gap:0;overflow:hidden;transition:background .12s}
+#prismDialog #prismLibrary .prism-tile{padding:0 14px!important;min-width:56px}
+#prismLibrary .prism-tile::before,#prismLibrary .prism-tile::after{display:none!important}
+#prismLibrary .prism-name{width:auto!important;max-width:120px!important;display:block!important;-webkit-line-clamp:unset!important;font:600 var(--pill-fs)/1 system-ui!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none!important;color:#eaf4ff;letter-spacing:0}
+#prismDialog #prismLibrary .prism-name{max-width:240px!important}
+#prismLibrary .prism-meta,#prismLibrary .prism-words{display:none!important}
+#prismDialog #prismLibrary .prism-meta{display:inline!important;font-size:11px;margin-left:7px;opacity:.85;color:hsl(var(--hue) 100% 82%)}
+#prismLibrary .prism-tile:hover,#prismLibrary .prism-tile:focus-visible{transform:none!important;filter:none;background:hsl(var(--hue) 70% 40% / .38)!important;outline:none}
+#prismLibrary .prism-tile[aria-current=true]{background:#eaf4ff!important;border-color:#fff!important;outline:none}
+#prismLibrary .prism-tile[aria-current=true] .prism-name{color:#0b1530}
+#prismLibrary .saved-item.dragging{opacity:.4}
+#prismLibrary .saved-item.drop-target{outline:2px dashed #7fdcff;outline-offset:2px}
+#prismLibrary .prism-empty{font-size:12px;color:#a8bedb;padding:4px 2px}
+#prismLibrary.prism-manage .prism-tile{padding:0 8px!important}
+#prismLibrary.prism-manage .saved-actions{display:inline-flex!important;position:static!important;transform:none!important;left:auto;right:auto;bottom:auto;gap:1px}
+#prismLibrary.prism-manage .saved-actions button{height:18px;min-width:18px;font-size:9px;padding:0 3px;margin:0}
+#prismLibrary #prismTools .mini{padding:4px 8px}
+@media(max-width:600px){#prismLibrary .pl-search{width:100%}#prismLibrary .pl-bar select{max-width:100px}}
 </style>
 </head>
 <body>
@@ -1576,16 +1626,27 @@ body.writing-focus > :not(#writingField):not(script):not(style) *,body.writing-f
     </div>
 
     <div id="prismHome"><div class="saved-panel" id="prismLibrary">
-      <div class="saved-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg> Passage library <span id="savedCount" class="small"></span></h3><div class="head-right">
-      <button id="prismExpand" type="button" class="prism-control" title="Open full-screen grid">⛶ Full screen</button>
-      <button id="prismManage" type="button" class="prism-control" aria-pressed="false" title="Reorder or remove passages">⚙ Manage</button>
-      <button id="prismClose" type="button" class="prism-control" title="Close library">✕ Close</button></div></div>
-      <div class="prism-nav"><div><button id="prismFirst" type="button" class="prism-control" aria-label="First page">«</button><button id="prismPrev" type="button" class="prism-control" aria-label="Previous page">‹</button><select id="prismPages" aria-label="Jump to a page"></select><button id="prismNext" type="button" class="prism-control" aria-label="Next page">›</button><button id="prismLast" type="button" class="prism-control" aria-label="Last page">»</button><span id="prismRange" aria-live="polite"></span></div>
-      <div><select id="prismSort" aria-label="Arrange passages"><option value="custom">Saved order</option><option value="name">Name A–Z / 0–9</option><option value="recent">Newest first</option><option value="hard">Hardest first</option></select><select id="prismSize" aria-label="Icon size"><option value="normal">Grid</option><option value="dense">Compact</option><option value="large">Large</option></select></div></div>
-      <div id="prismSpectrum" class="prism-spectrum" role="group" aria-label="Filter passages by difficulty"></div>
-      <span id="prismFilter">Filtered results <button id="prismClear" class="prism-control prism-filter-clear" type="button">Show all</button></span>
-      <div id="prismTools"><button id="resetOrder" class="mini ghost" type="button">Reset order</button><button id="clearAll" class="mini ghost" type="button">Clear browser list</button><span class="small">Saved order: drag icons or use arrows.</span></div>
-      <div id="savedList" class="saved-list" aria-label="Saved passage icons"></div><div id="prismHover" role="tooltip"></div>
+      <div class="pl-bar">
+        <div class="pl-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="prismQ" type="search" placeholder="Search D1, 27…  ( / )" aria-label="Search passages" autocomplete="off"></div>
+        <div id="prismSpectrum" class="prism-spectrum" role="group" aria-label="Filter passages by difficulty"></div>
+        <select id="prismSeries" aria-label="Filter by series" title="Series"></select>
+        <span class="pl-sep" aria-hidden="true"></span>
+        <div id="prismRecent" class="pl-recent" aria-label="Recently used passages"></div>
+        <span class="pl-fill"></span>
+        <span id="savedCount" class="small" title="Shown / total passages"></span>
+        <select id="prismSort" aria-label="Arrange passages" title="Order"><option value="custom">Saved order</option><option value="name">Name A–Z / 0–9</option><option value="recent">Newest first</option><option value="hard">Hardest first</option></select>
+        <button id="prismToggle" type="button" class="prism-control" aria-pressed="true" title="Show or hide the passage list"><span id="prismToggleText">Hide</span></button>
+        <button id="prismExpand" type="button" class="prism-control" title="Open full-screen grid" aria-label="Full screen">⛶</button>
+        <button id="prismManage" type="button" class="prism-control" aria-pressed="false" title="Reorder or remove passages" aria-label="Manage">⚙</button>
+        <button id="prismClose" type="button" class="prism-control" title="Close library">✕ Close</button>
+      </div>
+      <div id="prismLegacy" hidden>
+        <button id="prismFirst" type="button">«</button><button id="prismPrev" type="button">‹</button><select id="prismPages"></select><button id="prismNext" type="button">›</button><button id="prismLast" type="button">»</button><span id="prismRange"></span>
+        <select id="prismSize"><option value="normal">Grid</option><option value="dense">Compact</option><option value="large">Large</option></select>
+        <span id="prismFilter">Filtered results <button id="prismClear" class="prism-control prism-filter-clear" type="button">Show all</button></span>
+      </div>
+      <div id="prismTools"><button id="resetOrder" class="mini ghost" type="button">Reset order</button><button id="clearAll" class="mini ghost" type="button">Clear browser list</button><span class="small">Saved order: drag pills or use arrows.</span></div>
+      <div id="savedList" class="saved-list" aria-label="Saved passage pills"></div><div id="prismHover" role="tooltip"></div>
     </div></div><dialog id="prismDialog" aria-label="Full-screen passage library"></dialog>
 
     <div class="notice bake-notice" style="margin-top:14px">
@@ -1903,6 +1964,7 @@ function pinNewItemTop(src,item){
 const prismIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H5V3zM14 3v5h5M8 12h8M8 15h8M8 18h5"/></svg>';
 let prismManageMode=false,prismGridDirty=true,prismLastSelected=null;
 let prismPage=0,prismCapacity=1,prismItems=[],prismTotal=0,prismSelected='',prismQuery='',prismSortValue='',prismResize=0;
+let prismSeriesFilter='all',prismRecentHtml='',prismSeriesHtml='';
 const prismCache=new Map(), prismCollator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
 function prismStats(p){const text=p.text||'';let x=prismCache.get(text);if(!x){x={words:wordCount(text),difficulty:passageDifficulty(text)};if(prismCache.size>2500)prismCache.clear();prismCache.set(text,x);}return x;}
 const prismLevels=[
@@ -1918,10 +1980,10 @@ function prismLevel(score){return prismLevels.find(x=>Number(score)>=x.min&&Numb
 function prismMeter(score){return '<span class="prism-meter" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<i style="--fill:'+Math.max(0,Math.min(100,(Number(score)-i)*100)).toFixed(0)+'%"></i>').join('')+'</span>';}
 function prismSpectrum(list){
  const counts=Object.fromEntries(prismLevels.map(x=>[x.id,0]));for(const e of list)counts[prismLevel(prismStats(e.item).difficulty).id]++;
- $('prismSpectrum').innerHTML=[{id:'all',name:'All',range:'',hue:215},...prismLevels].map(x=>'<button type="button" data-level-filter="'+x.id+'" aria-pressed="'+(prismLevelFilter===x.id)+'" style="--hue:'+x.hue+'" title="'+x.name+' '+x.range+' · '+(x.id==='all'?list.length:counts[x.id])+' passages"><i class="spectrum-dot" aria-hidden="true"></i>'+x.name+(x.range?' '+x.range:'')+' <span>('+ (x.id==='all'?list.length:counts[x.id])+')</span></button>').join('');
+ $('prismSpectrum').innerHTML=[{id:'all',name:'All',range:'',hue:215},...prismLevels].map(x=>{const n=x.id==='all'?list.length:counts[x.id];return '<button type="button" data-level-filter="'+x.id+'" data-zero="'+(n===0)+'" aria-pressed="'+(prismLevelFilter===x.id)+'" style="--hue:'+x.hue+'" title="'+x.name+(x.range?' '+x.range:'')+' · '+n+' passages"><i class="spectrum-dot" aria-hidden="true"></i><span>'+n+'</span></button>';}).join('');
 }
 function savedItemHtml(e,pos,total){
- const p=e.item,src=e.src,name=String(p.name||'Untitled'),st=prismStats(p),key=src+':'+e.idx,custom=prismSortValue==='custom'&&!prismQuery&&prismLevelFilter==='all',level=prismLevel(st.difficulty);
+ const p=e.item,src=e.src,name=String(p.name||'Untitled'),st=prismStats(p),key=src+':'+e.idx,custom=prismSortValue==='custom'&&!prismQuery&&prismLevelFilter==='all'&&prismSeriesFilter==='all',level=prismLevel(st.difficulty);
  const attrs=' data-src="'+src+'" data-i="'+e.idx+'"';
  const tip=esc(name+' · '+st.words+' words · difficulty '+st.difficulty+'/10 · '+(src==='baked'?'Stored in HTML':'Saved in browser'));
  return '<div class="saved-item" draggable="'+custom+'"'+attrs+' data-pos="'+pos+'" style="--hue:'+level.hue+';--delay:-'+((pos%13)*.43).toFixed(2)+'s">'
@@ -1931,29 +1993,44 @@ function savedItemHtml(e,pos,total){
  +'<button class="mini move" type="button" data-act="down" data-pos="'+pos+'" title="Move later" aria-label="Move later"'+(!custom||pos===total-1?' disabled':'')+'>▶</button>'
  +'<button class="mini danger" type="button" data-act="del"'+attrs+' title="'+(src==='baked'?'Unbake':'Delete')+' '+esc(name)+'" aria-label="Remove '+esc(name)+'">✕</button></div></div>');
 }
+function prismSeries(name){
+ name=String(name||'').trim();let m=name.match(/^(\d+)/);
+ if(m){const d=m[1];return d.length>2?d.slice(0,2)+'x'.repeat(d.length-2):d;}
+ m=name.match(/^[A-Za-z]+/);return m?m[0].toUpperCase():'Other';
+}
+function prismBuildSeries(list){
+ const sel=$('prismSeries');if(!sel)return;
+ const counts=new Map();for(const e of list){const k=prismSeries(e.item.name);counts.set(k,(counts.get(k)||0)+1);}
+ if(prismSeriesFilter!=='all'&&!counts.has(prismSeriesFilter))prismSeriesFilter='all';
+ const html='<option value="all">All series ('+list.length+')</option>'+[...counts].map(([k,n])=>'<option value="'+esc(k)+'">'+esc(k)+' ('+n+')</option>').join('');
+ if(html!==prismSeriesHtml){prismSeriesHtml=html;sel.innerHTML=html;}
+ sel.value=prismSeriesFilter;
+}
+function prismSyncSearch(){const a=$('prismQ'),b=$('passageSearch');if(a&&b&&a.value!==b.value&&document.activeElement!==a)a.value=b.value;}
+function prismSyncToggle(){const lib=$('prismLibrary'),c=lib.classList.contains('pl-collapsed'),t=$('prismToggleText'),b=$('prismToggle');if(t)t.textContent=c?'List':'Hide';if(b)b.setAttribute('aria-pressed',String(!c));}
+const PRISM_RECENT_KEY='prismRecentNames';
+function prismRecentNames(){try{const a=JSON.parse(localStorage.getItem(PRISM_RECENT_KEY)||'[]');return Array.isArray(a)?a.slice(0,3):[];}catch(e){return [];}}
+function prismPushRecent(name){name=String(name||'').trim();if(!name)return;const a=[name,...prismRecentNames().filter(x=>x!==name)].slice(0,3);try{localStorage.setItem(PRISM_RECENT_KEY,JSON.stringify(a));}catch(e){}prismRenderRecent();}
+function prismRenderRecent(){
+ const box=$('prismRecent');if(!box)return;
+ const list=orderedPassages();
+ const html=prismRecentNames().map(n=>{const e=list.find(x=>String(x.item.name||'')===n);if(!e)return '';const st=prismStats(e.item),lv=prismLevel(st.difficulty),key=e.src+':'+e.idx;return '<button type="button" class="pl-pill" data-recent="'+key+'" style="--hue:'+lv.hue+'" aria-current="'+(prismSelected===key)+'" title="'+esc(n)+' · '+st.difficulty+'/10">'+esc(n)+'</button>';}).join('');
+ if(html!==prismRecentHtml){prismRecentHtml=html;box.innerHTML=html;}
+}
 function prismDraw(){
- const grid=$('savedList'),panel=$('prismLibrary'),full=$('prismDialog').open,count=prismItems.length;
- if(!grid.clientWidth)return;
- const width=Math.max(1,grid.clientWidth-8),n=Math.max(1,count);
- const maxH=full?Math.max(1,grid.clientHeight-8):Math.max(110,Math.min(300,Math.floor(window.innerHeight*.39)));
- let best={cols:1,rows:n,d:0,gap:2};
- for(let cols=1;cols<=n;cols++){
-  const rows=Math.ceil(n/cols),base=Math.min(width/cols,maxH/rows),gap=base>=65?6:base>=36?4:base>=18?2:1;
-  const d=Math.min(105,Math.floor(Math.min((width-gap*(cols-1))/cols,(maxH-gap*(rows-1))/rows)));
-  if(d>best.d||(d===best.d&&rows<best.rows))best={cols,rows,d,gap};
- }
- const d=Math.max(1,best.d),gap=best.gap;
- panel.style.setProperty('--orb',d+'px');panel.style.setProperty('--orb-gap',gap+'px');panel.style.setProperty('--board-height',Math.max(40,best.rows*d+(best.rows-1)*gap+8)+'px');
- panel.style.setProperty('--name-font',Math.max(4,Math.min(19,Math.floor(d*.225)))+'px');panel.style.setProperty('--score-font',Math.max(6,Math.min(13,Math.floor(d*.15)))+'px');panel.classList.toggle('prism-micro',d<42);
- grid.style.setProperty('--prism-cols',best.cols);prismCapacity=n;prismPage=0;
+ const grid=$('savedList'),count=prismItems.length;
  if(prismGridDirty){
-  grid.innerHTML=prismItems.map(({e,pos})=>savedItemHtml(e,pos,prismTotal)).join('')||'<div class="prism-empty">'+(prismTotal?'No matching passages.':'No passages yet. Save a passage to add its icon.')+'</div>';
+  grid.innerHTML=prismItems.map(({e,pos})=>savedItemHtml(e,pos,prismTotal)).join('')||'<div class="prism-empty">'+(prismTotal?'No matching passages. Clear the search or filters.':'No passages yet. Save a passage to add its pill.')+'</div>';
   prismGridDirty=false;prismLastSelected=prismSelected;
  }else if(prismLastSelected!==prismSelected){
   const previous=grid.querySelector('[aria-current="true"]');if(previous)previous.setAttribute('aria-current','false');
   const [src,i]=prismSelected.split(':');if((src==='saved'||src==='baked')&&/^\d+$/.test(i)){const selected=grid.querySelector('button[data-act="load"][data-src="'+src+'"][data-i="'+i+'"]');if(selected)selected.setAttribute('aria-current','true');}prismLastSelected=prismSelected;
  }
- $('prismRange').textContent=count+' shown · '+prismTotal+' total';$('prismHover').classList.remove('on');
+ prismCapacity=Math.max(1,count);prismPage=0;
+ $('prismRange').textContent=count+' shown · '+prismTotal+' total';
+ $('savedCount').textContent=count===prismTotal?String(prismTotal):count+' / '+prismTotal;
+ $('prismHover').classList.remove('on');
+ prismRenderRecent();
 }
 function prismGo(){prismDraw();}
 function prismOpen(){const d=$('prismDialog');if(d.open)return;d.appendChild($('prismLibrary'));d.showModal();document.body.style.overflow='hidden';prismDraw();requestAnimationFrame(prismDraw);}
@@ -1974,8 +2051,19 @@ function prismInit(){
  $('prismManage').onclick=()=>{const on=$('prismLibrary').classList.toggle('prism-manage');$('prismManage').setAttribute('aria-pressed',on);prismManageMode=on;prismGridDirty=true;prismDraw();};
  $('prismFirst').onclick=()=>prismGo(0);$('prismPrev').onclick=()=>prismGo(prismPage-1);$('prismNext').onclick=()=>prismGo(prismPage+1);$('prismLast').onclick=()=>prismGo(Math.ceil(prismItems.length/prismCapacity)-1);$('prismPages').onchange=e=>prismGo(+e.target.value);
  $('prismSize').onchange=e=>{const panel=$('prismLibrary');panel.classList.toggle('prism-dense',e.target.value==='dense');panel.classList.toggle('prism-large',e.target.value==='large');prismDraw();};
- $('prismSort').onchange=()=>{prismPage=0;renderSaved();};$('prismClear').onclick=()=>{$('passageSearch').value='';prismLevelFilter='all';prismPage=0;renderSaved();};$('prismSpectrum').addEventListener('click',e=>{const b=e.target.closest('[data-level-filter]');if(!b)return;prismLevelFilter=b.dataset.levelFilter;prismPage=0;renderSaved();});
+ $('prismSort').onchange=()=>{prismPage=0;renderSaved();};$('prismClear').onclick=()=>{$('passageSearch').value='';prismLevelFilter='all';prismSeriesFilter='all';prismPage=0;renderSaved();};$('prismSpectrum').addEventListener('click',e=>{const b=e.target.closest('[data-level-filter]');if(!b)return;prismLevelFilter=b.dataset.levelFilter;prismPage=0;renderSaved();});
  $('prismDialog').addEventListener('keydown',e=>{if(e.target.closest('select'))return;});
+ try{if(localStorage.getItem('prismCollapsed')==='1')$('prismLibrary').classList.add('pl-collapsed');}catch(e){}
+ prismSyncToggle();
+ $('prismToggle').onclick=()=>{const c=$('prismLibrary').classList.toggle('pl-collapsed');try{localStorage.setItem('prismCollapsed',c?'1':'0');}catch(e){}prismSyncToggle();};
+ $('prismQ').addEventListener('input',e=>{const p=$('passageSearch');p.value=e.target.value;p.dispatchEvent(new Event('input'));});
+ $('prismQ').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();$('passageSearch').value=e.target.value;if(typeof prismSearchTimer!=='undefined')clearTimeout(prismSearchTimer);renderSaved();const t=$('savedList').querySelector('button[data-act="load"]');if(t)t.click();}
+  else if(e.key==='Escape'){e.target.value='';$('passageSearch').value='';renderSaved();e.target.blur();}
+ });
+ $('prismSeries').onchange=e=>{prismSeriesFilter=e.target.value;prismPage=0;renderSaved();};
+ $('prismRecent').addEventListener('click',e=>{const b=e.target.closest('[data-recent]');if(!b)return;prismSelected=b.dataset.recent;$('passageSelect').value=prismSelected;$('passageSelect').dispatchEvent(new Event('change'));prismDraw();});
+ document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();$('prismLibrary').classList.remove('pl-collapsed');prismSyncToggle();$('prismQ').focus();});
  window.addEventListener('resize',()=>{cancelAnimationFrame(prismResize);prismResize=requestAnimationFrame(prismDraw);});
 }
 
@@ -2017,15 +2105,19 @@ $('passageSelect').addEventListener('change',()=>{
   const item=arr[i];
   if(!item) return;
   loadPassageIntoEditor(item);
+  prismPushRecent(item.name);prismDraw();
 });
 
 function renderSaved(){
  const list=orderedPassages();prismTotal=list.length;$('savedCount').textContent=list.length+' saved';
  const q=$('passageSearch').value.trim().toLowerCase(),sort=$('prismSort').value;
  if(q!==prismQuery||sort!==prismSortValue)prismPage=0;prismQuery=q;prismSortValue=sort;
- $('prismFilter').classList.toggle('on',!!q||prismLevelFilter!=='all');prismSpectrum(list);
- prismItems=list.map((e,pos)=>({e,pos})).filter(({e})=>!q||(String(e.item.name||'')+' '+(e.item.text||'')+' '+prismStats(e.item).difficulty+'/10').toLowerCase().includes(q));
+ prismBuildSeries(list);$('prismFilter').classList.toggle('on',!!q||prismLevelFilter!=='all'||prismSeriesFilter!=='all');prismSpectrum(list);prismSyncSearch();
+ const nameHit=!!q&&list.some(e=>String(e.item.name||'').toLowerCase().includes(q));
+ prismItems=list.map((e,pos)=>({e,pos})).filter(({e})=>!q||(nameHit?String(e.item.name||''):(String(e.item.name||'')+' '+(e.item.text||'')+' '+prismStats(e.item).difficulty+'/10')).toLowerCase().includes(q));
  if(prismLevelFilter!=='all')prismItems=prismItems.filter(({e})=>prismLevel(prismStats(e.item).difficulty).id===prismLevelFilter);
+ if(prismSeriesFilter!=='all')prismItems=prismItems.filter(({e})=>prismSeries(e.item.name)===prismSeriesFilter);
+ if(q||prismLevelFilter!=='all'||prismSeriesFilter!=='all'){$('prismLibrary').classList.remove('pl-collapsed');prismSyncToggle();}
  if(sort==='name')prismItems.sort((a,b)=>prismCollator.compare(a.e.item.name||'',b.e.item.name||''));
  if(sort==='recent')prismItems.sort((a,b)=>(Number(new Date(b.e.item.savedAt||b.e.item.bakedAt||0))-Number(new Date(a.e.item.savedAt||a.e.item.bakedAt||0))));
  if(sort==='hard')prismItems.sort((a,b)=>Number(prismStats(b.e.item).difficulty)-Number(prismStats(a.e.item).difficulty));
