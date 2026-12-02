@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><!--gh-v:mx6lahrz--><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="en"><head><!--gh-v:mx6ln1ew--><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml"
@@ -1435,6 +1435,37 @@ body.writing-focus > :not(#writingField):not(script):not(style) *,body.writing-f
 #prismLibrary.prism-manage .saved-actions button{height:18px;min-width:18px;font-size:9px;padding:0 3px;margin:0}
 #prismLibrary #prismTools .mini{padding:4px 8px}
 @media(max-width:600px){#prismLibrary .pl-search{width:100%}#prismLibrary .pl-bar select{max-width:100px}}
+
+/* ===== Design 1: roomy rows (search / level / series / recent / pills) ===== */
+#prismLibrary{--pill-h:26px;--pill-fs:12px;padding:10px 12px;gap:6px;border-radius:14px}
+#prismDialog #prismLibrary{padding:10px 12px;--pill-h:32px;--pill-fs:15px}
+#prismLibrary .pl-bar{gap:6px}
+#prismLibrary .pl-r1 .pl-search{flex:1 1 180px;width:auto}
+#prismLibrary #prismQ{height:30px;min-height:30px;font-size:13px;padding-left:30px}
+#prismLibrary .pl-search svg{left:10px;width:15px;height:15px}
+#prismLibrary .pl-sel{font-size:12px;color:#a8bedb;white-space:nowrap}
+#prismLibrary .pl-sel b{color:#fff;font-weight:800}
+#prismLibrary .pl-bar select{height:30px;min-height:30px;font-size:12px;padding:0 6px}
+#prismLibrary .pl-bar button.prism-control{height:30px;min-height:30px;padding:0 12px}
+#prismLibrary .pl-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#prismLibrary .pl-lbl{width:46px;font-size:11px;color:#7f9bc2;flex:none}
+#prismLibrary #prismSpectrum{flex-wrap:wrap;gap:6px}
+#prismLibrary #prismSpectrum button{height:26px;min-height:26px;padding:0 10px;font-size:12px;gap:5px}
+#prismLibrary #prismSpectrum button .spectrum-dot{width:8px;height:8px}
+#prismLibrary .pl-series{display:flex;flex-wrap:wrap;gap:6px}
+#prismLibrary .pl-chip{height:26px;min-height:0;padding:0 11px;margin:0;border-radius:999px;border:1px solid #526c9980;background:transparent!important;color:#e7f4ff;font:600 12px/1 system-ui;cursor:pointer;box-shadow:none!important;transform:none!important}
+#prismLibrary .pl-chip:hover{border-color:#8aeaff}
+#prismLibrary .pl-chip[aria-pressed=true]{background:#285477!important;border-color:#8aeaff}
+#prismLibrary .pl-recent{gap:5px}
+#prismLibrary .pl-pill{height:26px;min-width:50px;padding:0 10px;font-size:12px;max-width:120px}
+#prismLibrary #prismCountLine{font-size:11px;color:#7f9bc2;margin-top:4px}
+#prismLibrary #savedList{gap:5px;padding-top:8px}
+#prismLibrary .prism-tile{min-width:50px;padding:0 10px!important}
+#prismLibrary.pl-collapsed .pl-filters,#prismLibrary.pl-collapsed #prismCountLine{display:none!important}
+#prismDialog #prismLibrary.pl-collapsed .pl-filters{display:flex!important}
+#prismDialog #prismLibrary.pl-collapsed #prismCountLine{display:block!important}
+#prismDialog #prismLibrary .prism-tile[aria-current=true] .prism-meta{color:#0b1530}
+@media(max-width:600px){#prismLibrary .pl-r1 .pl-search{flex-basis:100%}#prismLibrary .pl-lbl{width:100%}}
 </style>
 </head>
 <body>
@@ -1626,26 +1657,25 @@ body.writing-focus > :not(#writingField):not(script):not(style) *,body.writing-f
     </div>
 
     <div id="prismHome"><div class="saved-panel" id="prismLibrary">
-      <div class="pl-bar">
-        <div class="pl-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="prismQ" type="search" placeholder="Search D1, 27…  ( / )" aria-label="Search passages" autocomplete="off"></div>
-        <div id="prismSpectrum" class="prism-spectrum" role="group" aria-label="Filter passages by difficulty"></div>
-        <select id="prismSeries" aria-label="Filter by series" title="Series"></select>
-        <span class="pl-sep" aria-hidden="true"></span>
-        <div id="prismRecent" class="pl-recent" aria-label="Recently used passages"></div>
-        <span class="pl-fill"></span>
-        <span id="savedCount" class="small" title="Shown / total passages"></span>
+      <div class="pl-bar pl-r1">
+        <div class="pl-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="prismQ" type="search" placeholder="Type passage name, like D1 or 27   ( / )" aria-label="Search passages" autocomplete="off"></div>
+        <span class="pl-sel">Selected: <b id="prismNowName">—</b></span>
         <select id="prismSort" aria-label="Arrange passages" title="Order"><option value="custom">Saved order</option><option value="name">Name A–Z / 0–9</option><option value="recent">Newest first</option><option value="hard">Hardest first</option></select>
-        <button id="prismToggle" type="button" class="prism-control" aria-pressed="true" title="Show or hide the passage list"><span id="prismToggleText">Hide</span></button>
+        <button id="prismToggle" type="button" class="prism-control" aria-pressed="true" title="Show or hide the passage list"><span id="prismToggleText">Hide list</span> <span id="prismToggleArrow" aria-hidden="true">▴</span></button>
         <button id="prismExpand" type="button" class="prism-control" title="Open full-screen grid" aria-label="Full screen">⛶</button>
         <button id="prismManage" type="button" class="prism-control" aria-pressed="false" title="Reorder or remove passages" aria-label="Manage">⚙</button>
         <button id="prismClose" type="button" class="prism-control" title="Close library">✕ Close</button>
       </div>
+      <div class="pl-row pl-filters"><span class="pl-lbl">Level</span><div id="prismSpectrum" class="prism-spectrum" role="group" aria-label="Filter passages by difficulty"></div></div>
+      <div class="pl-row pl-filters"><span class="pl-lbl">Series</span><div id="prismSeries" class="pl-series" role="group" aria-label="Filter by series"></div></div>
+      <div class="pl-row"><span class="pl-lbl">Recent</span><div id="prismRecent" class="pl-recent" aria-label="Recently used passages"></div></div>
       <div id="prismLegacy" hidden>
         <button id="prismFirst" type="button">«</button><button id="prismPrev" type="button">‹</button><select id="prismPages"></select><button id="prismNext" type="button">›</button><button id="prismLast" type="button">»</button><span id="prismRange"></span>
         <select id="prismSize"><option value="normal">Grid</option><option value="dense">Compact</option><option value="large">Large</option></select>
         <span id="prismFilter">Filtered results <button id="prismClear" class="prism-control prism-filter-clear" type="button">Show all</button></span>
       </div>
       <div id="prismTools"><button id="resetOrder" class="mini ghost" type="button">Reset order</button><button id="clearAll" class="mini ghost" type="button">Clear browser list</button><span class="small">Saved order: drag pills or use arrows.</span></div>
+      <div id="prismCountLine"><span id="savedCount"></span></div>
       <div id="savedList" class="saved-list" aria-label="Saved passage pills"></div><div id="prismHover" role="tooltip"></div>
     </div></div><dialog id="prismDialog" aria-label="Full-screen passage library"></dialog>
 
@@ -1980,7 +2010,7 @@ function prismLevel(score){return prismLevels.find(x=>Number(score)>=x.min&&Numb
 function prismMeter(score){return '<span class="prism-meter" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<i style="--fill:'+Math.max(0,Math.min(100,(Number(score)-i)*100)).toFixed(0)+'%"></i>').join('')+'</span>';}
 function prismSpectrum(list){
  const counts=Object.fromEntries(prismLevels.map(x=>[x.id,0]));for(const e of list)counts[prismLevel(prismStats(e.item).difficulty).id]++;
- $('prismSpectrum').innerHTML=[{id:'all',name:'All',range:'',hue:215},...prismLevels].map(x=>{const n=x.id==='all'?list.length:counts[x.id];return '<button type="button" data-level-filter="'+x.id+'" data-zero="'+(n===0)+'" aria-pressed="'+(prismLevelFilter===x.id)+'" style="--hue:'+x.hue+'" title="'+x.name+(x.range?' '+x.range:'')+' · '+n+' passages"><i class="spectrum-dot" aria-hidden="true"></i><span>'+n+'</span></button>';}).join('');
+ $('prismSpectrum').innerHTML=[{id:'all',name:'All',range:'',hue:215},...prismLevels].map(x=>{const n=x.id==='all'?list.length:counts[x.id];return '<button type="button" data-level-filter="'+x.id+'" data-zero="'+(n===0)+'" aria-pressed="'+(prismLevelFilter===x.id)+'" style="--hue:'+x.hue+'" title="'+x.name+(x.range?' '+x.range:'')+' · '+n+' passages"><i class="spectrum-dot" aria-hidden="true"></i>'+x.name+' <span>'+n+'</span></button>';}).join('');
 }
 function savedItemHtml(e,pos,total){
  const p=e.item,src=e.src,name=String(p.name||'Untitled'),st=prismStats(p),key=src+':'+e.idx,custom=prismSortValue==='custom'&&!prismQuery&&prismLevelFilter==='all'&&prismSeriesFilter==='all',level=prismLevel(st.difficulty);
@@ -1999,21 +2029,20 @@ function prismSeries(name){
  m=name.match(/^[A-Za-z]+/);return m?m[0].toUpperCase():'Other';
 }
 function prismBuildSeries(list){
- const sel=$('prismSeries');if(!sel)return;
+ const box=$('prismSeries');if(!box)return;
  const counts=new Map();for(const e of list){const k=prismSeries(e.item.name);counts.set(k,(counts.get(k)||0)+1);}
  if(prismSeriesFilter!=='all'&&!counts.has(prismSeriesFilter))prismSeriesFilter='all';
- const html='<option value="all">All series ('+list.length+')</option>'+[...counts].map(([k,n])=>'<option value="'+esc(k)+'">'+esc(k)+' ('+n+')</option>').join('');
- if(html!==prismSeriesHtml){prismSeriesHtml=html;sel.innerHTML=html;}
- sel.value=prismSeriesFilter;
+ box.innerHTML='<button type="button" class="pl-chip" data-series="all" aria-pressed="'+(prismSeriesFilter==='all')+'" title="All series · '+list.length+' passages">All</button>'+[...counts].map(([k,n])=>'<button type="button" class="pl-chip" data-series="'+esc(k)+'" aria-pressed="'+(prismSeriesFilter===k)+'" title="'+esc(k)+' · '+n+' passages">'+esc(k)+'</button>').join('');
 }
 function prismSyncSearch(){const a=$('prismQ'),b=$('passageSearch');if(a&&b&&a.value!==b.value&&document.activeElement!==a)a.value=b.value;}
-function prismSyncToggle(){const lib=$('prismLibrary'),c=lib.classList.contains('pl-collapsed'),t=$('prismToggleText'),b=$('prismToggle');if(t)t.textContent=c?'List':'Hide';if(b)b.setAttribute('aria-pressed',String(!c));}
+function prismSyncToggle(){const lib=$('prismLibrary'),c=lib.classList.contains('pl-collapsed'),t=$('prismToggleText'),b=$('prismToggle');if(t)t.textContent=c?'Show list':'Hide list';const ar=$('prismToggleArrow');if(ar)ar.textContent=c?'▾':'▴';if(b)b.setAttribute('aria-pressed',String(!c));}
 const PRISM_RECENT_KEY='prismRecentNames';
-function prismRecentNames(){try{const a=JSON.parse(localStorage.getItem(PRISM_RECENT_KEY)||'[]');return Array.isArray(a)?a.slice(0,3):[];}catch(e){return [];}}
-function prismPushRecent(name){name=String(name||'').trim();if(!name)return;const a=[name,...prismRecentNames().filter(x=>x!==name)].slice(0,3);try{localStorage.setItem(PRISM_RECENT_KEY,JSON.stringify(a));}catch(e){}prismRenderRecent();}
+function prismRecentNames(){try{const a=JSON.parse(localStorage.getItem(PRISM_RECENT_KEY)||'[]');return Array.isArray(a)?a.slice(0,5):[];}catch(e){return [];}}
+function prismPushRecent(name){name=String(name||'').trim();if(!name)return;const a=[name,...prismRecentNames().filter(x=>x!==name)].slice(0,5);try{localStorage.setItem(PRISM_RECENT_KEY,JSON.stringify(a));}catch(e){}prismRenderRecent();}
 function prismRenderRecent(){
  const box=$('prismRecent');if(!box)return;
  const list=orderedPassages();
+ const cur=list.find(x=>x.src+':'+x.idx===prismSelected),nn=$('prismNowName');if(nn)nn.textContent=cur?String(cur.item.name||'Untitled'):'—';
  const html=prismRecentNames().map(n=>{const e=list.find(x=>String(x.item.name||'')===n);if(!e)return '';const st=prismStats(e.item),lv=prismLevel(st.difficulty),key=e.src+':'+e.idx;return '<button type="button" class="pl-pill" data-recent="'+key+'" style="--hue:'+lv.hue+'" aria-current="'+(prismSelected===key)+'" title="'+esc(n)+' · '+st.difficulty+'/10">'+esc(n)+'</button>';}).join('');
  if(html!==prismRecentHtml){prismRecentHtml=html;box.innerHTML=html;}
 }
@@ -2028,7 +2057,7 @@ function prismDraw(){
  }
  prismCapacity=Math.max(1,count);prismPage=0;
  $('prismRange').textContent=count+' shown · '+prismTotal+' total';
- $('savedCount').textContent=count===prismTotal?String(prismTotal):count+' / '+prismTotal;
+ $('savedCount').textContent=count+' of '+prismTotal+' passages';
  $('prismHover').classList.remove('on');
  prismRenderRecent();
 }
@@ -2061,7 +2090,7 @@ function prismInit(){
   if(e.key==='Enter'){e.preventDefault();$('passageSearch').value=e.target.value;if(typeof prismSearchTimer!=='undefined')clearTimeout(prismSearchTimer);renderSaved();const t=$('savedList').querySelector('button[data-act="load"]');if(t)t.click();}
   else if(e.key==='Escape'){e.target.value='';$('passageSearch').value='';renderSaved();e.target.blur();}
  });
- $('prismSeries').onchange=e=>{prismSeriesFilter=e.target.value;prismPage=0;renderSaved();};
+ $('prismSeries').addEventListener('click',e=>{const b=e.target.closest('[data-series]');if(!b)return;prismSeriesFilter=b.dataset.series;prismPage=0;renderSaved();});
  $('prismRecent').addEventListener('click',e=>{const b=e.target.closest('[data-recent]');if(!b)return;prismSelected=b.dataset.recent;$('passageSelect').value=prismSelected;$('passageSelect').dispatchEvent(new Event('change'));prismDraw();});
  document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();$('prismLibrary').classList.remove('pl-collapsed');prismSyncToggle();$('prismQ').focus();});
  window.addEventListener('resize',()=>{cancelAnimationFrame(prismResize);prismResize=requestAnimationFrame(prismDraw);});
